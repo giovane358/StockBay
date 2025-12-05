@@ -1,0 +1,75 @@
+.corpo {
+    width: 930px;
+    margin: auto;
+    margin-top: 100px;
+    background-color: white;
+}
+.conteudo {
+    display: table;
+}
+.image {
+    float: left;
+    display: table-cell;
+    width: 600px;
+}
+.formulario {
+    float: left;
+    display: table-cell;
+    margin-top: 30px;
+    
+}
+    
+.view {
+    margin-top: auto;
+    
+
+}
+input {
+    border: 0ch;
+    border-bottom: solid 2px #333;
+}
+h3 {
+    text-align: center;
+}
+#btn-confirm {
+    border: 0ch;
+    color: aliceblue;
+    background: #333;
+    width: 100px;
+    height: 50px;
+}
+#btn-verif {
+    border: 0ch;
+    color: aliceblue;
+    background: rgb(39, 190, 90);
+    width: 100px;
+    height: 50px;
+}
+li span:nth-child(1){
+    font-size: 23px;
+    margin-top: 2px;
+    color: black;
+}
+li span{
+    display: block;
+    margin-left: 25px;
+}
+
+li div{
+    position: absolute;
+    top: 0;
+    right: 0px;
+    width: 40px;
+    text-align: center;
+    padding: 20px 0;
+    font-weight:  bold;
+    cursor:  pointer;
+}
+ul{
+    list-style-type: none;
+    padding: 1;
+}
+form {
+    margin: auto;
+    width: 250px;
+}

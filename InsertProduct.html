@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stockbay | Adicionar Produtos</title>
+
+
+    <link rel="sortcut icon" href="img/icon/icon.ico" type="image/x-icon" />
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/7.13.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.13.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.13.1/firebase-analytics.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.13.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.13.1/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.13.1/firebase-storage.js"></script>
+    <!-- Arquivos css e js -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js"
+        integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
+        integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+        crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" type="text/css" href="css/r-style.css">
+
+    <!-- MATERIAL DESIGN ICONIC FONT -->
+    <link rel="stylesheet" href="fonts/material-design-iconic-font/css/material-design-iconic-font.min.css">
+
+    <!-- STYLE CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" type="text/css" href="css/r-style.css">
+
+</head>
+
+<body class="abody">
+
+
+    <div class="wrapper" id="SystemWallpaper">
+        <!-- Papel de Parede -->
+
+        <div class="inner">
+            <a href="home.html"><img src="img/icon/volta.png" height="20px"></a>
+            <div class="image-holder">
+                <img src="img/fgform-1.png">
+            </div>
+
+            <form action="" class="formEstoque" id="add-id">
+                <h3>Dados do Produto</h3>
+                <input type="text" value="" id="uidInput" disabled style="visibility: hidden;"></input><br>
+                <div class="form-wrapper">
+                    <!--Div - ID do Produto-->
+                    <input type="text" placeholder="ID do Produto" name="idProduto" class="form-control" maxlength="40">
+                </div>
+                <br>
+                <div class="form-wrapper">
+                    <!--Div - Nome do Produto-->
+                    <input type="text" placeholder="Nome do Produto" name="nmProduto" class="form-control"
+                        maxlength="40">
+                </div>
+                <br>
+                <div class="form-wrapper">
+                    <!--Div - Quantidade do produto-->
+                    <input type="number" min='0' placeholder="Quantidade do Produto" name="qtdProduto" class="form-control">
+                </div>
+                <br>
+                <div class="form-wrapper">
+                    <!--Div - Data de Compra-->
+                    <input type="date" maxlength="10" placeholder="Data de compra Ex: 10/05/2020" name="dtCompra"
+                        class="form-control">
+                </div>
+                <br>
+                <div class="form-wrapper">
+                    <!--Div - Valor de custo -->
+                    <div class="input-group mb-3">
+
+                        <input type="number" min='0' placeholder="Valor de custo Ex: R$ 5000,00" name="vlCusto"
+                            class="form-control" aria-label="Amount (to the nearest dollar)">
+                    </div>
+                </div>
+                <br>
+                <div class="form-wrapper">
+                    <!--Div - Valor de compra -->
+                    <div class="input-group mb-3">
+
+                        <input type="number" min='0' placeholder="Valor de venda Ex: R$ 5000,00" name="vlVenda"
+                            class="form-control" aria-label="Amount (to the nearest dollar)">
+                    </div>
+                </div>
+                <br>
+
+                <div class="form-wrapper">
+                    <!--Div - Descrição do Produto-->
+                    <div class="input-group">
+                        <input type="text" placeholder="Descriação do produto" name="descProduto" class="form-control"
+                            aria-label="With textarea" maxlength="50">
+
+
+                    </div>
+                </div>
+                <div class="form-group container-login100-form-btn">
+                    <div>
+                        <button type="button" class="btn btn-light" id="btn-limpar" onclick="limpar()">Limpar</button>
+                    </div><br>
+                    <button type="button" id="btn-registrar"
+                        onclick="produto(idProduto.value,nmProduto.value,qtdProduto.value,dtCompra.value,vlVenda.value,vlCusto.value,descProduto.value)">
+                        Adicionar
+                    </button>
+
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+        var firebaseConfig = {
+            apiKey: "AIzaSyAdkOZsDT4E0dOG74xciZTe3rV54VqqWk8",
+            authDomain: "stockbay-b2398.firebaseapp.com",
+            databaseURL: "https://stockbay-b2398.firebaseio.com",
+            projectId: "stockbay-b2398",
+            storageBucket: "stockbay-b2398.appspot.com",
+            messagingSenderId: "190539920482",
+            appId: "1:190539920482:web:3a94bc2b90ed1616838d3b",
+            measurementId: "G-QVVPBSYNZL"
+        };
+        // Inicialização do Firebase
+        firebase.initializeApp(firebaseConfig);
+        firebase.analytics();
+        firebase.auth.Auth.Persistence.LOCAL;
+        const db = firebase.firestore();
+
+
+
+        firebase.auth().onAuthStateChanged((user) => {
+            if (user) {
+
+                document.getElementById("uidInput").value = user.uid;
+                var uid = document.getElementById("uidInput").value;
+
+                var mesNome = new Array("janeiro", "fevereiro", "março", "abril", "maio", "junho", "agosto", "outubro", "novembro", "dezembro");
+                var data = new Date();
+
+                var mesAno = mesNome[data.getMonth()] + "|" + data.getFullYear();
+
+                firebase.firestore().collection("User").doc(uid).collection("Total").doc(mesAno).get().then(function (doc) {
+
+                    const dados = doc.data();
+                    const total = dados.Total;
+
+                    document.getElementById("vltotal").innerText = "R$ " + total;
+
+                })
+
+            } else {
+                window.location.href = "index.html";
+            }
+        });
+
+    </script>
+    <script src="js/app.js"></script>
+
+
+</Body>
+
+</html>

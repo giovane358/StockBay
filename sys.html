@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <Title>Stockbay | Venda</Title>
+    <meta charset="uft-8" />
+
+    <link rel="sortcut icon" href="img/icon/icon.ico" type="image/x-icon" />
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/7.13.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.13.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.13.1/firebase-analytics.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.13.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.13.1/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.13.1/firebase-storage.js"></script>
+    <!-- Arquivos css e js -->
+
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js"
+        integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
+        integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+        crossorigin="anonymous"></script>
+
+        <link rel="stylesheet" type="text/css" href="css/bootstrap/bootstrap.css">
+
+    <link rel="stylesheet" type="text/css" href="css/venda.css">
+
+</head>
+
+<body style="background-color: rgb(77, 77, 77);">
+
+    <section class="corpo">
+
+        <div class="conteudo">
+
+            <div class="image">
+                <a href="home.html"><img src="img/icon/volta.png" height="20px"></a>
+                <img src="img/fgform-1.png" height="500px" width="400px" >
+
+            </div>
+            
+        <div class="formulario">
+            
+            <h3>Venda</h3>
+            <input type="text" value="" id="uidInput" disabled style="visibility: hidden;"></input>
+                <form action="" class="formEstoque">
+                    <div class="form-wrapper">
+                        <!--Div - ID do Produto-->
+                        <label for="Idprod"><b>ID do Produto:</b></label>
+                        <input type="text" name="UIDProct" id="Idprod" class="form-control" maxlength="40"></i>
+                    </div>
+
+                    <div class="form-wrapper">
+                        <label for="lqtd"><b>Quantidade vendida:</b></label>
+                        <input type="number" min='0' name="QTDProducts" id="lqtd" class="form-control">
+                    </div>
+                    <br>
+                    <div class="form-group container-login100-form-btn">
+                        <button id="btn-confirm" type="button" onclick="compra(UIDProct.value, QTDProducts.value)">
+                            Confirmar
+                        </button>
+                        <button id="btn-verif" type="button" onclick="verificar(UIDProct.value)">
+                            Verificar
+                        </button>
+                    </div>
+                </form>
+        </div>
+
+        <div class="view">
+
+                <form id="add-prod-form"></form>
+                <ul id="prod-view"></ul>
+ 
+        </div>
+
+    </section>
+  
+    <script>
+        var firebaseConfig = {
+            apiKey: "AIzaSyAdkOZsDT4E0dOG74xciZTe3rV54VqqWk8",
+            authDomain: "stockbay-b2398.firebaseapp.com",
+            databaseURL: "https://stockbay-b2398.firebaseio.com",
+            projectId: "stockbay-b2398",
+            storageBucket: "stockbay-b2398.appspot.com",
+            messagingSenderId: "190539920482",
+            appId: "1:190539920482:web:3a94bc2b90ed1616838d3b",
+            measurementId: "G-QVVPBSYNZL"
+        };
+        // Inicialização do Firebase
+        firebase.initializeApp(firebaseConfig);
+        firebase.analytics();
+        firebase.auth.Auth.Persistence.LOCAL;
+        const db = firebase.firestore();
+
+
+        firebase.auth().onAuthStateChanged((user) => {
+            if (user) {
+
+                document.getElementById("uidInput").value = user.uid;
+
+
+            } else {
+                window.location.href = "index.html";
+            }
+        });
+
+    </script>
+    <script src="js/app.js"></script>
+    <script src="js/viewbusca.js"></script>
+
+</body>
+
+</html>

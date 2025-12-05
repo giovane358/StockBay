@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<hml lang="pt-br">
+
+    <head>
+        <Title>Stockbay | Login</Title>
+        <meta charset="uft-8" />
+
+        <link rel="sortcut icon" href="img/icon/icon.ico" type="image/x-icon" />
+
+        <!-- Firebase -->
+        <script src="https://www.gstatic.com/firebasejs/7.13.1/firebase-app.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/7.13.1/firebase-firestore.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/7.13.1/firebase-analytics.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/7.13.1/firebase-auth.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/7.13.1/firebase-database.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/7.13.1/firebase-storage.js"></script>
+        <!-- Arquivos css e js -->
+
+        <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+            integrity="sha256-3edrmyuQ0w65f8gfBsqowzjJe2iM6n0nKciPUp8y+7E=" crossorigin="anonymous"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
+            integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+            crossorigin="anonymous"></script>
+
+        <!-- MATERIAL DESIGN ICONIC FONT -->
+        <link rel="stylesheet" href="fonts/material-design-iconic-font/css/material-design-iconic-font.min.css">
+
+        <!-- STYLE CSS -->
+        <link rel="stylesheet" type="text/css" href="css/bootstrap/bootstrap.css">
+        <link rel="stylesheet" href="css/style.css">
+
+
+    </head>
+
+    <Body>
+
+        <div class="wrapper" id="papelparede">
+            <!-- Papel de Parede -->
+
+            <div class="inner">
+                <div class="image-holder">
+                    <img src="img/fgform-1.png">
+                </div>
+
+                <form action="" class="formuradiu">
+                    <h3>Entrar</h3>
+                    <div class="form-wrapper">
+                        <!--Div - Email-->
+                        <input type="email" placeholder="Email" id="txtEmail" class="form-control">
+                        <i class="zmdi zmdi zmdi-email"></i>
+                    </div>
+                    <br>
+                    <div class="form-wrapper">
+                        <!--Div - Senha-->
+                        <input type="password" placeholder="Senha" id="txtSenha" class="form-control">
+                        <i class="zmdi zmdi-lock"></i>
+                    </div>
+                    <br><br><br><br>
+                    <div class="form-group container-login100-form-btn">
+                        <button id="btn-login" type="button">
+                            Login
+                            <i class="zmdi zmdi-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="w-full text-center p-t-27 p-b-239">
+                        <span class="text-muted">
+                            Esqueceu?
+                        </span>
+                        <a href="esqueceuSenha.html" class="text-dark">
+                            nome usúario / senha?
+                        </a>
+                    </div>
+                    <div class="w-full text-center" style="margin-top: 37%; font-size: 15px;">
+                        <a href="registrar.html" class="text-dark">
+                            Não tem uma conta? Inscreva-se
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+
+
+        <script src="js/app.js"></script>
+
+        <script>
+            // Your web app's Firebase configuration
+            var firebaseConfig = {
+                apiKey: "AIzaSyAdkOZsDT4E0dOG74xciZTe3rV54VqqWk8",
+                authDomain: "stockbay-b2398.firebaseapp.com",
+                databaseURL: "https://stockbay-b2398.firebaseio.com",
+                projectId: "stockbay-b2398",
+                storageBucket: "stockbay-b2398.appspot.com",
+                messagingSenderId: "190539920482",
+                appId: "1:190539920482:web:3a94bc2b90ed1616838d3b",
+                measurementId: "G-QVVPBSYNZL"
+            };
+            // Initialize Firebase
+            firebase.initializeApp(firebaseConfig);
+            firebase.auth.Auth.Persistence.LOCAL;
+
+            firebase.auth().onAuthStateChanged((user) => {
+            if (user) {
+
+                window.location.href = "home.html";
+
+            } 
+        });
+        </script>
+    </Body>
+
+    </Html>
